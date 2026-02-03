@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ALUPEKS | Demande projet aluminium</title>
+  <style>
+    :root{
+      --bg:#0b0f19;
+      --card:#0f172a;
+      --card2:#0b1224;
+      --line:rgba(255,255,255,.12);
+      --text:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.70);
+      --muted2:rgba(255,255,255,.55);
+      --accent:#22c55e;
+      --warn:#f59e0b;
+      --bad:#ef4444;
+      --shadow: 0 18px 40px rgba(0,0,0,.35);
+      --radius:16px;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1000px 500px at 20% -10%, rgba(34,197,94,.22), transparent 60%),
+                  radial-gradient(800px 450px at 90% 0%, rgba(245,158,11,.18), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      padding:28px 14px;
+    }
+
+    .wrap{
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .header{
+      margin: 6px 0 18px;
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      align-items:flex-end;
+      justify-content:space-between;
+    }
+
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .badge{
+      width:44px; height:44px;
+      border-radius:14px;
+      background: linear-gradient(135deg, rgba(34,197,94,.95), rgba(245,158,11,.85));
+      box-shadow: var(--shadow);
+    }
+    h1{
+      font-size: 22px;
+      line-height: 1.15;
+      margin:0;
+      letter-spacing:.2px;
+    }
+    .sub{
+      margin:6px 0 0;
+      color:var(--muted);
+      font-size: 14px;
+      max-width: 720px;
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(15,23,42,.95), rgba(11,18,36,.92));
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+
+    .topbar{
+      padding:18px 18px 0;
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .note{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      padding:10px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      color:var(--muted);
+      font-size: 13px;
+    }
+
+    form{
+      padding: 16px 18px 18px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .full{ grid-column: 1 / -1; }
+
+    @media (max-width: 760px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    label{
+      display:block;
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 6px;
+      font-weight: 650;
+      letter-spacing:.2px;
+    }
+
+    input, select, textarea{
+      width:100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      outline:none;
+      transition: border .15s ease, transform .05s ease;
+      font-size: 14px;
+    }
+
+    input:focus, select:focus, textarea:focus{
+      border-color: rgba(34,197,94,.65);
+      box-shadow: 0 0 0 4px rgba(34,197,94,.12);
+    }
+
+    textarea{ resize: vertical; min-height: 110px; }
+
+    .seg{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .seg label{
+      margin:0;
+      font-weight: 700;
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .pill{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      padding:10px 12px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+      cursor:pointer;
+      user-select:none;
+      transition: transform .05s ease, border .15s ease, background .15s ease;
+    }
+
+    .pill:hover{ transform: translateY(-1px); border-color: rgba(255,255,255,.22); }
+    .pill input{ width:auto; }
+    .pill.active{
+      border-color: rgba(34,197,94,.7);
+      background: rgba(34,197,94,.10);
+    }
+
+    .checks{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+    }
+    .checks label{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      margin:0;
+      font-weight: 600;
+      color: var(--text);
+      font-size: 13px;
+    }
+    .checks input{ width:auto; }
+
+    .section{
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,.10);
+    }
+
+    .sectionTitle{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom: 10px;
+    }
+    .sectionTitle strong{
+      font-size: 14px;
+      letter-spacing:.2px;
+    }
+    .hint{
+      color: var(--muted2);
+      font-size: 12px;
+    }
+
+    .actions{
+      margin-top: 14px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .btn{
+      appearance:none;
+      border:0;
+      background: linear-gradient(135deg, rgba(34,197,94,.95), rgba(16,185,129,.85));
+      color:#06110a;
+      font-weight: 900;
+      letter-spacing:.2px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      cursor:pointer;
+      min-width: 220px;
+    }
+
+    .btn:disabled{
+      opacity:.55;
+      cursor:not-allowed;
+    }
+
+    .status{
+      font-size: 13px;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-radius: 12px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .status.ok{ border-color: rgba(34,197,94,.35); color: rgba(255,255,255,.88); }
+    .status.bad{ border-color: rgba(239,68,68,.35); color: rgba(255,255,255,.88); }
+
+    .smallprint{
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted2);
+      line-height: 1.45;
+    }
+    a{ color: rgba(34,197,94,.9); text-decoration:none; }
+    a:hover{ text-decoration:underline; }
+
+    .hidden{ display:none; }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="brand">
+        <div class="badge" aria-hidden="true"></div>
+        <div>
+          <h1>ALUPEKS | Demande projet aluminium</h1>
+          <p class="sub">Prescripteurs et projets directs. Réponse sous 24 à 48h ouvrées. Plus le dossier est précis, plus le chiffrage est rapide.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="topbar">
+        <div class="note">✅ Conseil: si vous avez plans/CCTP/DPGF, ajoutez un lien Drive ou WeTransfer.</div>
+      </div>
+
+      <form id="alupeksProForm" novalidate>
+        <div class="grid">
+
+          <div class="full">
+            <label>Vous êtes *</label>
+            <div class="seg" id="leadTypeSeg">
+              <div class="pill" data-value="prescripteur">
+                <input type="radio" name="lead_type" value="prescripteur" required />
+                <label>Architecte / BE / MOE</label>
+              </div>
+              <div class="pill" data-value="projet_direct">
+                <input type="radio" name="lead_type" value="projet_direct" required />
+                <label>Promoteur / Entreprise / CG</label>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label>Nom & Prénom *</label>
+            <input name="full_name" type="text" placeholder="Ex: Jean Dupont" required />
+          </div>
+
+          <div>
+            <label>Société *</label>
+            <input name="company" type="text" placeholder="Ex: Atelier / Entreprise" required />
+          </div>
+
+          <div>
+            <label>Fonction</label>
+            <input name="role" type="text" placeholder="Ex: Architecte, MOE, Directeur travaux" />
+          </div>
+
+          <div>
+            <label>Email *</label>
+            <input name="email" type="email" placeholder="ex: nom@entreprise.fr" required />
+          </div>
+
+          <div>
+            <label>Téléphone *</label>
+            <input name="phone" type="tel" placeholder="ex: +33 6 00 00 00 00" required />
+          </div>
+
+          <div>
+            <label>Ville / Région *</label>
+            <input name="location" type="text" placeholder="Ex: Paris / IDF" required />
+          </div>
+
+          <div class="section full">
+            <div class="sectionTitle">
+              <strong>Informations projet</strong>
+              <span class="hint">Champs essentiels pour qualifier</span>
+            </div>
+          </div>
+
+          <div>
+            <label>Type de projet *</label>
+            <select name="project_type" required>
+              <option value="" selected disabled>Choisir…</option>
+              <option>Logement collectif</option>
+              <option>Tertiaire</option>
+              <option>Hôtellerie</option>
+              <option>ERP / Public</option>
+              <option>Rénovation lourde</option>
+              <option>Autre</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Stade du projet *</label>
+            <select name="project_stage" required>
+              <option value="" selected disabled>Choisir…</option>
+              <option>Esquisse</option>
+              <option>APS / APD</option>
+              <option>PRO / DCE</option>
+              <option>Consultation en cours</option>
+              <option>Marché attribué / exécution</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Localisation chantier *</label>
+            <input name="site_location" type="text" placeholder="Ville + CP si possible" required />
+          </div>
+
+          <div>
+            <label>Planning (dates estimées)</label>
+            <input name="timeline" type="text" placeholder="Ex: DCE Mars, chantier Juin" />
+          </div>
+
+          <div>
+            <label>Échelle / volumes</label>
+            <input name="project_scale" type="text" placeholder="Ex: 80 logements, 1200 m² façades" />
+          </div>
+
+          <div class="full">
+            <label>Lot concerné (au moins 1) *</label>
+            <div class="checks" id="lotChecks">
+              <label><input type="checkbox" value="Menuiseries aluminium" /> Menuiseries aluminium</label>
+              <label><input type="checkbox" value="Façade / mur rideau" /> Façade / mur rideau</label>
+              <label><input type="checkbox" value="Châssis sur-mesure / spécifique" /> Châssis sur-mesure / spécifique</label>
+              <label><input type="checkbox" value="Autre" /> Autre</label>
+            </div>
+            <div class="hint" id="lotHint" style="margin-top:6px;">Cochez au moins une option.</div>
+          </div>
+
+          <div class="full">
+            <label>Contraintes principales</label>
+            <textarea name="constraints" placeholder="Thermique, acoustique, esthétique, ERP, dimensions, délais, accès chantier…"></textarea>
+          </div>
+
+          <!-- PRESCRIPTEUR -->
+          <div id="prescripteurBlock" class="full hidden section">
+            <div class="sectionTitle">
+              <strong>Besoins prescripteur</strong>
+              <span class="hint">CCTP, DWG, estimation</span>
+            </div>
+            <div class="grid">
+              <div>
+                <label>Besoin principal *</label>
+                <select name="presc_need" id="presc_need">
+                  <option value="" selected disabled>Choisir…</option>
+                  <option>Aide à la prescription (CCTP)</option>
+                  <option>Fiches techniques & performances</option>
+                  <option>Coupes / DWG / détails</option>
+                  <option>Estimation budgétaire</option>
+                  <option>Support consultation entreprises</option>
+                </select>
+              </div>
+              <div>
+                <label>Délai de réponse souhaité</label>
+                <select name="presc_deadline">
+                  <option value="" selected disabled>Choisir…</option>
+                  <option>24h</option>
+                  <option>48h</option>
+                  <option>1 semaine</option>
+                  <option>Flexible</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROJET DIRECT -->
+          <div id="directBlock" class="full hidden section">
+            <div class="sectionTitle">
+              <strong>Besoins projet direct</strong>
+              <span class="hint">Remise de prix, docs, pose</span>
+            </div>
+            <div class="grid">
+              <div>
+                <label>Objectif principal *</label>
+                <select name="direct_goal" id="direct_goal">
+                  <option value="" selected disabled>Choisir…</option>
+                  <option>Optimisation coût</option>
+                  <option>Respect délais</option>
+                  <option>Sécurisation technique</option>
+                  <option>Alternative fournisseur</option>
+                </select>
+              </div>
+              <div>
+                <label>Date limite remise prix</label>
+                <input name="bid_deadline" type="text" placeholder="Ex: 15/03/2026" />
+              </div>
+              <div>
+                <label>Pose</label>
+                <select name="installation">
+                  <option value="" selected disabled>Choisir…</option>
+                  <option>Pose déjà identifiée</option>
+                  <option>Pose à proposer par ALUPEKS</option>
+                  <option>À définir</option>
+                </select>
+              </div>
+              <div>
+                <label>Plans / CCTP disponibles ?</label>
+                <select name="docs_available">
+                  <option value="" selected disabled>Choisir…</option>
+                  <option>Oui, je peux les transmettre</option>
+                  <option>Partiellement</option>
+                  <option>Non</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="section full">
+            <div class="sectionTitle">
+              <strong>Documents et message</strong>
+              <span class="hint">Un lien suffit</span>
+            </div>
+          </div>
+
+          <div class="full">
+            <label>Lien documents (Drive/WeTransfer)</label>
+            <input name="docs_link" type="url" placeholder="https://…" />
+          </div>
+
+          <div class="full">
+            <label>Votre message *</label>
+            <textarea name="message" required placeholder="Décrivez votre besoin, quantités, délais, points sensibles…"></textarea>
+          </div>
+
+          <div class="full">
+            <label style="display:flex; gap:10px; align-items:flex-start; font-weight:700; color:var(--text);">
+              <input type="checkbox" name="consent" required style="width:auto; margin-top:2px;" />
+              J’accepte d’être contacté au sujet de cette demande. *
+            </label>
+            <div class="smallprint">
+              En envoyant ce formulaire, vous transmettez uniquement les informations nécessaires au traitement de votre demande.
+            </div>
+          </div>
+
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="submitBtn" type="submit">Envoyer la demande</button>
+          <div id="status" class="status" aria-live="polite">Prêt. Remplissez et envoyez.</div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // 1) SET YOUR WEB APP URL HERE
+    const ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbz53y8sbt2M-N750rGn1M9fjpnvpXOdWXOPYZc7j6EVX9QSPTydeF_BQ7hXB7C7okMV/exec";
+
+    const form = document.getElementById("alupeksProForm");
+    const statusEl = document.getElementById("status");
+    const submitBtn = document.getElementById("submitBtn");
+
+    const leadTypeSeg = document.getElementById("leadTypeSeg");
+    const prescripteurBlock = document.getElementById("prescripteurBlock");
+    const directBlock = document.getElementById("directBlock");
+    const prescNeed = document.getElementById("presc_need");
+    const directGoal = document.getElementById("direct_goal");
+
+    const lotChecksWrap = document.getElementById("lotChecks");
+    const lotHint = document.getElementById("lotHint");
+
+    function setPillActive(value){
+      [...leadTypeSeg.querySelectorAll(".pill")].forEach(p => {
+        p.classList.toggle("active", p.dataset.value === value);
+        const radio = p.querySelector('input[type="radio"]');
+        if (p.dataset.value === value) radio.checked = true;
+      });
+    }
+
+    function showBlocks(type){
+      if(type === "prescripteur"){
+        prescripteurBlock.classList.remove("hidden");
+        directBlock.classList.add("hidden");
+        prescNeed.required = true;
+        directGoal.required = false;
+      } else if(type === "projet_direct"){
+        directBlock.classList.remove("hidden");
+        prescripteurBlock.classList.add("hidden");
+        directGoal.required = true;
+        prescNeed.required = false;
+      } else {
+        prescripteurBlock.classList.add("hidden");
+        directBlock.classList.add("hidden");
+        prescNeed.required = false;
+        directGoal.required = false;
+      }
+    }
+
+    // Click on pill selects lead type
+    leadTypeSeg.addEventListener("click", (e) => {
+      const pill = e.target.closest(".pill");
+      if(!pill) return;
+      const val = pill.dataset.value;
+      setPillActive(val);
+      showBlocks(val);
+    });
+
+    function getLotScope(){
+      const checks = [...lotChecksWrap.querySelectorAll('input[type="checkbox"]')];
+      return checks.filter(c => c.checked).map(c => c.value);
+    }
+
+    function validateLotScope(){
+      const lot = getLotScope();
+      const ok = lot.length > 0;
+      lotHint.style.color = ok ? "rgba(255,255,255,.55)" : "rgba(245,158,11,.95)";
+      lotHint.textContent = ok ? "OK." : "Veuillez cocher au moins un lot.";
+      return ok;
+    }
+
+    lotChecksWrap.addEventListener("change", validateLotScope);
+
+    function setStatus(text, kind){
+      statusEl.textContent = text;
+      statusEl.classList.remove("ok","bad");
+      if(kind) statusEl.classList.add(kind);
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      // Basic HTML5 validation
+      if(!form.checkValidity()){
+        setStatus("⚠️ Merci de compléter les champs obligatoires.", "bad");
+        form.reportValidity();
+        return;
+      }
+
+      if(!validateLotScope()){
+        setStatus("⚠️ Sélectionnez au moins un lot.", "bad");
+        return;
+      }
+
+      // Collect data
+      const fd = new FormData(form);
+      const payload = Object.fromEntries(fd.entries());
+
+      // Add lot_scope as array (expected by your Apps Script mapping)
+      payload.lot_scope = getLotScope();
+
+      // If user did not pick role, keep empty for clean mapping
+      payload.role = payload.role || "";
+
+      submitBtn.disabled = true;
+      setStatus("Envoi en cours…", "");
+
+      try{
+        if(!ENDPOINT_URL || ENDPOINT_URL.includes("TON_URL")){
+          throw new Error("ENDPOINT_URL non configuré");
+        }
+
+        const res = await fetch(ENDPOINT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        const txt = await res.text();
+        // Apps Script returns JSON string, but we keep it tolerant
+        if(!res.ok) throw new Error("HTTP " + res.status + " | " + txt);
+
+        setStatus("✅ Demande envoyée. Nous revenons vers vous sous 24 à 48h ouvrées.", "ok");
+        form.reset();
+        showBlocks(""); // hide conditional sections
+        // reset pills
+        [...leadTypeSeg.querySelectorAll(".pill")].forEach(p => p.classList.remove("active"));
+        validateLotScope();
+      }catch(err){
+        setStatus("❌ Erreur d’envoi. Vérifiez la connexion ou réessayez. (" + err.message + ")", "bad");
+      }finally{
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
